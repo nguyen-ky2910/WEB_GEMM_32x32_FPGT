@@ -886,10 +886,11 @@ function omitTimingValues(data){
   const dot=String(Math.abs(m.value)),comma=dot.replace('.',',');
   return ['-'+dot,'−'+dot,'-'+comma,'−'+comma];
  });
- const pattern=tokens.length?new RegExp('(?:'+tokens.map(s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\async function shareJSON(path){')).join('|')+')\\b','g'):null;
+ const pattern=tokens.length?new RegExp('(?:'+tokens.map(s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')\\b','g'):null;
  const clean=value=>typeof value==='string'?(pattern?value.replace(pattern,'[…]'):value):Array.isArray(value)?value.map(clean):value&&typeof value==='object'?Object.fromEntries(Object.entries(value).map(([key,v])=>[key,clean(v)])):value;
  const result=clean(data);
  for(const metric of result.metrics)if(ids.has(metric.id)){
+  metric.view='hidden';
   metric.value=null;metric.valueOmitted=true;metric.displayValue={en:'Omitted from summary',vi:'Không hiển thị'};
  }
  for(const corner of result.timing||[])for(const group of corner.groups||[])if(ids.has('sta-'+corner.corner+'-'+corner.rc+'-'+group.analysis+'-'+group.group)){
